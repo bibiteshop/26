@@ -565,7 +565,7 @@ function isAfterCutoff() {
 
 function updateLateNotice() {
     const el = document.getElementById('lateNotice');
-    el.textContent = `🕔 Ordini dopo le ${CUTOFF_HOUR}:00: verranno elaborati il giorno successivo`;
+    el.textContent = `Ordini dopo le ${CUTOFF_HOUR}:00: verranno elaborati il giorno successivo`;
     el.classList.toggle('show', isAfterCutoff());
 }
 
@@ -789,9 +789,9 @@ function sendWhatsApp() {
         bar,
        
         `*Cliente:* ${cog}`,
-        ` *Indirizzo:* ${ind}`,
+        `*Indirizzo:* ${ind}`,
         `*Zona:* ${zn}`,
-        ` *Data prenotazione:* ${dataFormattata}`,
+        `*Data prenotazione:* ${dataFormattata}`,
         bar,
         ...lines,
         bar,
