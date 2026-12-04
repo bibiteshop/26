@@ -162,26 +162,6 @@ button:focus-visible,.cat-header:focus-visible{outline:3px solid var(--cobalt);o
 .cat-container:nth-of-type(7) .cat-header { background-image: url('https://usagif.com/wp-content/uploads/gif/beer-10.gif') !important; }
 .cat-container:nth-of-type(8) .cat-header { background-image: url('https://prodigits.co.uk/pthumbs/screensavers/down/misc/orange_widVdVmG.gif') !important; }
 .cat-container:nth-of-type(9) .cat-header { background-image: url('https://media4.giphy.com/media/v1.Y2lkPTZjMDliOTUyYXJvM2JiaHNtbXB0bHIyc3g1Z2xweHcyczBtYnptcThrN3ZkcDQwYSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/hsbP4tFcYoR5LB0k39/source.gif') !important; }
-
-/* Banner d'apertura: Numero di Natale */
-.xmas-overlay{display:none;position:fixed;inset:0;z-index:300;align-items:center;justify-content:center;padding:calc(18px + env(safe-area-inset-top,0px)) 18px calc(18px + env(safe-area-inset-bottom,0px));background:rgba(13,18,48,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.xmas-overlay.open{display:flex;animation:xmasFade .3s ease-out}
-.xmas-card{position:relative;width:100%;max-width:400px;max-height:100%;overflow-y:auto;padding:30px 22px 22px;border-radius:28px;background:#fff;text-align:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);animation:xmasPop .45s cubic-bezier(.16,1,.3,1)}
-.xmas-card::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;border-radius:28px 28px 0 0;background:repeating-linear-gradient(90deg,var(--cobalt) 0 18px,var(--lemon) 18px 36px)}
-.xmas-close{position:absolute;top:16px;right:12px;width:40px;height:40px;border:0;border-radius:50%;background:var(--tint);color:var(--ink);font-size:1rem;cursor:pointer}
-.xmas-emoji{font-size:2.6rem;line-height:1;margin-bottom:6px}
-.xmas-kicker{display:inline-block;margin-bottom:10px;padding:5px 12px;border-radius:999px;background:var(--lemon);color:var(--ink);font:800 .78rem var(--font-display);letter-spacing:.06em;text-transform:uppercase}
-.xmas-title{margin:0 0 8px;font:800 1.65rem/1.05 var(--font-display);letter-spacing:-.02em;color:var(--cobalt-deep);text-wrap:balance}
-.xmas-text{margin:0 0 14px;color:var(--muted);font-size:1rem;line-height:1.4}
-.xmas-text strong{color:var(--ink)}
-.xmas-facts{display:flex;gap:10px;margin:0 0 18px;padding:0;list-style:none}
-.xmas-facts li{flex:1;padding:10px 6px;border-radius:16px;background:var(--tint);font:700 .9rem/1.2 var(--font-body);color:var(--ink)}
-.xmas-facts small{display:block;margin-bottom:2px;color:var(--muted);font:600 .72rem var(--font-body);text-transform:uppercase;letter-spacing:.04em}
-.xmas-cta{display:block;width:100%;padding:16px 12px;border-radius:16px;background:var(--cobalt);color:#fff;text-decoration:none;font:800 1.1rem/1.2 var(--font-display);box-shadow:0 14px 26px -12px rgba(35,71,255,.9);transition:transform .15s}
-.xmas-cta:active{transform:scale(.98)}
-.xmas-later{margin-top:6px;padding:12px;border:0;background:none;color:var(--muted);font:600 .95rem var(--font-body);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-@keyframes xmasFade{from{opacity:0}to{opacity:1}}
-@keyframes xmasPop{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
     </style>
 </head>
 <body>
@@ -265,22 +245,6 @@ button:focus-visible,.cat-header:focus-visible{outline:3px solid var(--cobalt);o
             </svg>
             Invia  € <span id="total-val">0.00</span>
         </button>
-    </div>
-</div>
-
-<div id="xmasBanner" class="xmas-overlay" role="dialog" aria-modal="true" aria-labelledby="xmasTitle" onclick="if(event.target===this)closeXmasBanner()">
-    <div class="xmas-card">
-        <button class="xmas-close" aria-label="Chiudi" onclick="closeXmasBanner()">✕</button>
-        <div class="xmas-emoji" aria-hidden="true"></div>
-        <span class="xmas-kicker">Cartellone di Natale</span>
-        <h2 id="xmasTitle" class="xmas-title">Prenota il tuo numero di Natale!</h2>
-        <p class="xmas-text">Scegli il tuo numero dal tabellone e partecipa all’estrazione: in palio uno <strong>Samsung Galaxy A17 5G</strong>.</p>
-        <ul class="xmas-facts">
-            <li><small>Prezzo</small>€ 4,00 a numero</li>
-            <li><small>Estrazione</small>22 Dicembre</li>
-        </ul>
-        <a class="xmas-cta" id="xmasCta" href="https://cartellonebibiteshop.netlify.app/" target="_blank" rel="noopener" onclick="closeXmasBanner()">Acquista il tuo numero →</a>
-        <button class="xmas-later" onclick="closeXmasBanner()">Continua con le bibite</button>
     </div>
 </div>
 
@@ -816,29 +780,6 @@ setInterval(updateLateNotice, 60000);
         const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome' }).format(new Date());
         dateInput.min = today;
     }
-})();
-
-const XMAS_DRAW_END = new Date('2026-12-22T23:59:59');
-function closeXmasBanner() {
-    const b = document.getElementById('xmasBanner');
-    if (!b) return;
-    b.classList.remove('open');
-    document.body.style.overflow = '';
-    try { sessionStorage.setItem('xmas_banner_seen', '1'); } catch (e) {}
-}
-function openXmasBanner() {
-    const b = document.getElementById('xmasBanner');
-    if (!b) return;
-    b.classList.add('open');
-    document.body.style.overflow = 'hidden';
-    const cta = document.getElementById('xmasCta');
-    if (cta) cta.focus();
-}
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeXmasBanner(); });
-(function () {
-    let seen = false;
-    try { seen = sessionStorage.getItem('xmas_banner_seen') === '1'; } catch (e) {}
-    if (!seen && new Date() <= XMAS_DRAW_END) openXmasBanner();
 })();
 </script>
 </body>
